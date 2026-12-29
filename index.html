@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#08213e">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YnhRUvD/HuKrx+cH1d9XOxZS4jGJ5hnPf/VC3zPU71A=' blob:; connect-src https://xddepbnchjacjtaakpya.supabase.co; style-src 'unsafe-inline'; img-src blob: data: https://tile.openstreetmap.org; media-src blob:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aQM3bx7HpE/ggaXxd5z2z+KKIHfBzCxuw5YuMlXh22k=' blob:; connect-src https://xddepbnchjacjtaakpya.supabase.co; style-src 'unsafe-inline'; img-src blob: data: https://tile.openstreetmap.org; media-src blob:; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>RFS Active · Wilcannia</title>
 <style id="loginStyle">
 *{box-sizing:border-box}body{margin:0;color:#112c48;background:#f1f4f8;font:16px/1.5 Inter,system-ui,-apple-system,Arial,sans-serif}header{background:#081f3a;color:white;border-top:5px solid #cf1834}
@@ -112,7 +112,7 @@ function button(t,fn,alt){
 }
 function steps(n,a={},d=''){
  const root=get('steps');root.replaceChildren()
- const list=[['Discord',a.username?'@'+a.username+' · '+a.discord:d?'@'+d:'Confirm brigade membership'],['Roblox',a.handle?a.handle+' · '+a.roblox:'Confirm your in-game identity']]
+ const list=[['Discord',a.username?'@'+a.username+' · '+a.discord:d?'@'+d:'Confirm your Discord server account'],['Roblox',a.handle?a.handle+' · '+a.roblox:'Confirm your in-game identity']]
  list.forEach(([name,desc],i)=>{
   const e=document.createElement('div');e.className='step '+(i<n?'done':i===n?'live':'')
   const l=document.createElement('span'),r=document.createElement('span'),b=document.createElement('b'),s=document.createElement('small')
@@ -231,7 +231,7 @@ function applicant({identity:u,entry:r}){
  document.querySelector('.left>p').textContent='01   Verify your accounts     ✓\n02   Apply to the brigade\n03   Command review\n04   Member access'
  document.querySelector('.right>.cap').textContent=r?'Application · '+r.id.slice(0,8).toUpperCase():'New member · Wilcannia'
  text('title',({new:'Join Wilcannia HQ',changes:'Update your application',withdrawn:'Application withdrawn',pending:'Awaiting review',declined:'Application declined',approved:'Membership approved',active:'Check your access'})[status])
- text('instruction',editing?'Tell us about your play in Rural NSW. Leave out your real name, age, address and contact details.':({pending:'Your application is with the brigade owner. Return here to check the decision.',declined:'Contact brigade command in Rural NSW if you want a review.',approved:r.roblox_state==='waiting'?'We couldn’t find your request. Join the group below on the linked Roblox account, then check again.':'We’re checking your Roblox rank and Discord roles. Member access opens once both are confirmed.',active:'Sign out and sign in again to refresh your roles. If access is still unavailable, contact command.'})[status])
+ text('instruction',editing?'Tell us about your play in Rural NSW. Leave out your real name, age, address and contact details.':({pending:'Your application is with the brigade owner. Return here to check the decision.',declined:'Contact brigade command in Rural NSW if you want a review.',approved:r.roblox_state==='manual'?'Command needs to confirm your Roblox group rank. Check you have requested to join using this account.':r.roblox_state==='waiting'?'We couldn’t find your request. Join the group below on the linked Roblox account, then check again.':'We’re checking your Roblox rank and Discord roles. Member access opens once both are confirmed.',active:'Sign out and sign in again to refresh your roles. If access is still unavailable, contact command.'})[status])
  get('actions').replaceChildren()
  message('')
  card.innerHTML=`<div class="jId"><b id="jUser"></b><small id="jId"></small></div><div id="jNote" hidden></div><div id="jContent"></div>`
@@ -247,7 +247,7 @@ function applicant({identity:u,entry:r}){
   busy=true
   const controls=[...document.querySelectorAll('#actions button,#joinForm button')]
   controls.forEach(b=>b.disabled=true)
-  const wasEditing=editing
+
   try{
    message('Saving…',true)
    const res=await check(await request('/api/admissions',{method:'POST',body:JSON.stringify({action,rev:r?.rev||0,...obj})}))
@@ -280,7 +280,7 @@ function applicant({identity:u,entry:r}){
    const h=document.createElement('b'),p=document.createElement('p')
    h.textContent=label;p.textContent=r.answers[k];d.append(h,p)
   }
-  if(status==='approved'&&r.roblox_state==='waiting')button('I’ve requested to join · Check again',()=>send('joined'))
+  if(status==='approved'&&['waiting','manual'].includes(r.roblox_state))button('I’ve requested to join · Check again',()=>send('joined'))
   button('Refresh status',()=>location.reload(),false)
   if(status==='pending')button('Withdraw application',()=>{if(confirm('Withdraw this application?'))return send('withdraw');get('actions').querySelectorAll('button').forEach(b=>b.disabled=false)},true)
  }
