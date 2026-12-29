@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#08213e">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zySYQwAkgaX+mUvFbtTLODW2GsZzG5OoLiAQgzyq2EY=' blob:; connect-src https://xddepbnchjacjtaakpya.supabase.co; style-src 'unsafe-inline'; img-src blob: data:; media-src blob:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Q+PkDz1P2CdKOuIAFnxALCUEaDH2MzBNhd3zcVQMbt8=' blob:; connect-src https://xddepbnchjacjtaakpya.supabase.co; style-src 'unsafe-inline'; img-src blob: data:; media-src blob:; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>RFS Active · Wilcannia</title>
 <style id="loginStyle">
 *{box-sizing:border-box}body{margin:0;color:#112c48;background:#f1f4f8;font:16px/1.5 Inter,system-ui,-apple-system,Arial,sans-serif}header{background:#081f3a;color:white;border-top:5px solid #cf1834}
@@ -130,7 +130,7 @@ async function start(){
  const verifier=encode(crypto.getRandomValues(new Uint8Array(32)))
  store.setItem(proofKey,verifier)
  const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)))
- const redirectInfo=await api({action:'start',challenge:encode(hash)})
+ const redirectInfo=await api({action:'start',challenge:encode(hash),ownerSetup:param.get('settings')==='roblox'})
  redirect(redirectInfo.url,'discord')
 }
 async function confirmLink(v){
@@ -157,6 +157,29 @@ async function run(){
   if(param.has('error')||!['discord','roblox'].includes(kind)||!param.get('code'))throw Error('Sign-in was cancelled. No change was made.')
   message('Checking your account…',true)
   const v=await api({action:'exchange',kind,code:param.get('code'),state:param.get('state'),verifier:store.getItem(proofKey)})
+  if(v.kind==='configure'){
+   text('title','Connect Roblox to Vault')
+   text('instruction','Owner verified by Discord. Only the new Wilcannia RFS Active integration key goes here. It will be saved once in encrypted Supabase Vault. Never enter a login password, personal key or bot token.')
+   message('');get('steps').replaceChildren()
+   const label=document.createElement('label')
+   label.textContent='Roblox app client secret'
+   const gate=document.createElement('input')
+   gate.type='password';gate.autocomplete='off';gate.id='app-connection';gate.spellcheck=false;gate.style='display:block;width:100%;font-size:18px;padding:.75em;border:1px solid #8facbf;border-radius:4px;margin-top:10px'
+   label.append(gate);get('steps').append(label)
+   const save=async()=>{
+    const appCredential=gate.value.trim()
+    gate.value=''
+    if(!appCredential)throw Error('No application key supplied.')
+    message('Storing the connection…',true)
+    const out=await api({action:'install',verifier:store.getItem(proofKey),state:v.state,appCredential})
+    if(!out.stored)throw Error('Connection unavailable.')
+    clear();get('steps').replaceChildren();get('actions').replaceChildren();text('title','Vault connection saved')
+    text('instruction','One-time setup is closed.');message('');button('Return to portal',restart)
+   }
+   button('Save once in Supabase Vault',save)
+   button('Cancel setup',restart,true)
+   return
+  }
   store.setItem(v.kind==='pair'?pairKey:discordKey,JSON.stringify(v))
  }
  if(store.getItem(tokenKey))return open()
@@ -171,6 +194,10 @@ async function run(){
   button('Continue with Roblox',()=>redirect(next.url,'roblox'));button('Change Discord account',restart,true);return
  }
  const health=await (await check(await http('/health'))).json()
+ if(param.get('settings')==='roblox'&&!health.ready){
+  text('title','Verify the portal owner');text('instruction','Confirm the configured Discord owner before connecting this portal to the Wilcannia Roblox application.')
+  button('Verify owner with Discord',start);return
+ }
  if(!health.ready){message('Brigade sign-in is being connected. Existing training records are safe.');button('Check again',()=>location.reload());return}
  button('Continue with Discord →',start)
 }
