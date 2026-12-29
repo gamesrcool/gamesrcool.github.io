@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#08213e">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zySYQwAkgaX+mUvFbtTLODW2GsZzG5OoLiAQgzyq2EY=' blob:; connect-src https://xddepbnchjacjtaakpya.supabase.co; style-src 'unsafe-inline'; img-src blob: data:; media-src blob:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-juJQZ/LtS5GoLwYXX+uPfM1IGGHGLZlSmHUGfJYc2YE=' blob:; connect-src https://xddepbnchjacjtaakpya.supabase.co; style-src 'unsafe-inline'; img-src blob: data:; media-src blob:; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>RFS Active · Wilcannia</title>
 <style id="loginStyle">
 *{box-sizing:border-box}body{margin:0;color:#112c48;background:#f1f4f8;font:16px/1.5 Inter,system-ui,-apple-system,Arial,sans-serif}header{background:#081f3a;color:white;border-top:5px solid #cf1834}
@@ -67,7 +67,7 @@ button.secondary{margin-top:9px;background:#edf3fa;color:#143b62}
 <p>This is a volunteer-run portal for Rural NSW Roblox roleplay. Its records apply only to our game. For an actual emergency in Australia call Triple Zero (000).</p>
 <p>Use your own accounts and complete your own assessments. Follow the group rules, Discord terms and Roblox terms. Keep other members’ records private. Upload only material you can share, and leave personal information out of reports.</p>
 <p>Instructors may ask you to repeat an assessment. Brigade command can restrict access for misuse. Contact brigade command in Rural NSW Discord for help or a review.</p></details>
-<p class="legal"><a href="/?info=privacy">Privacy</a> · <a href="/?info=terms">Terms of use</a></p>
+<p class="legal"><span id="walkthrough" hidden><a href="/wilcannia-login.mp4" target="_blank" rel="noopener noreferrer">Sign-in guide (42 sec)</a> · </span><a href="/?info=privacy">Privacy</a> · <a href="/?info=terms">Terms of use</a></p>
 </section>
 </article>
 </main>
@@ -77,7 +77,7 @@ button.secondary{margin-top:9px;background:#edf3fa;color:#143b62}
 <script>(()=>{
 'use strict'
 const base='https://xddepbnchjacjtaakpya.supabase.co/functions/v1/academy'
-const get=id=>document.getElementById(id), cacheName='wilcannia-portal-static-15'
+const get=id=>document.getElementById(id), oldCache='wilcannia-portal-static-15',cacheName='wilcannia-portal-static-15b'
 const store=sessionStorage
 const param=new URLSearchParams(location.search)
 const tokenKey='wil.session',proofKey='wil.proof',discordKey='wil.next',pairKey='wil.pair'
@@ -104,7 +104,8 @@ const safe=async fn=>{
   message(e.name==='TypeError'?'Connection failed. Check your connection and retry.':e.message)
   get('actions').replaceChildren()
   if(store.getItem(tokenKey))button('Retry loading',open)
-  button('Restart sign-in',restart,true)
+  if(store.getItem(tokenKey))button('Sign out',logout,true)
+  else button('Restart sign-in',restart,true)
  }
 }
 function restart(){clear();location.replace('/')}
@@ -173,18 +174,38 @@ async function run(){
  const health=await (await check(await http('/health'))).json()
  if(!health.ready){message('Brigade sign-in is being connected. Existing training records are safe.');button('Check again',()=>location.reload());return}
  button('Continue with Discord →',start)
+ get('walkthrough').hidden=false
 }
 async function unpack(hash,cache){
  const k=new URL('/_local/'+hash,location.origin).href
- const stored=await cache?.match(k)
- const r=stored||await check(await http('/asset?id='+hash,{},true))
- const bytes=await r.arrayBuffer()
- const actual=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)
- if(actual!==hash){await cache?.delete(k);throw Error('The download was incomplete. Try loading again.')}
- if(!stored)try{await cache?.put(k,new Response(bytes))}catch{}
+ const stored=await cache?.match(k).catch(()=>undefined)
+ const valid=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)===hash
+ let bytes=stored?await stored.arrayBuffer().catch(()=>null):null
+ if(bytes&&!await valid(bytes)){await cache?.delete(k).catch(()=>{});bytes=null}
+ if(!bytes){
+  for(let attempt=0;attempt<2;attempt++){
+   let r
+   try{
+    r=await http('/asset?id='+hash,{signal:AbortSignal.timeout(45000)},true)
+    if(r.ok){
+     const body=await r.arrayBuffer()
+     if(await valid(body)){bytes=body;break}
+    }
+   }catch(e){if(!['TimeoutError','AbortError','TypeError'].includes(e.name))throw e}
+   if(r&&!r.ok&&r.status<500&&r.status!==408)await check(r)
+   if(!attempt)await new Promise(resolve=>setTimeout(resolve,900+Math.random()*600))
+  }
+  if(!bytes)throw Error('Your accounts are linked. A course download stopped. Check your connection and select Retry loading.')
+  try{await cache?.put(k,new Response(bytes))}catch{}
+ }
  return await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
 }
-function makeBlob(s){return Uint8Array.from(atob(s),x=>x.charCodeAt(0))}
+function makeBlob(s){
+ if(typeof Uint8Array.fromBase64==='function')return Uint8Array.fromBase64(s)
+ const decoded=atob(s),out=new Uint8Array(decoded.length)
+ for(let i=0;i<out.length;i++)out[i]=decoded.charCodeAt(i)
+ return out
+}
 function addPhoto(id,bytes){urls['/api/photos?id='+id]=URL.createObjectURL(new Blob([bytes],{type:'image/jpeg'}))}
 async function request(path,opts){
  if(!path.startsWith('/api/'))throw Error('Unavailable')
@@ -209,16 +230,29 @@ async function open(){
  const next=store.getItem('wil.section')
  if(['#courses','#requests'].includes(next)){history.replaceState(null,'','/'+next);store.removeItem('wil.section')}
  const boot=await (await check(await http('/bootstrap',{},true))).json()
- const cache=await globalThis.caches?.open(cacheName).catch(()=>undefined)
+ let cache
+ try{cache=await caches.open(cacheName);await caches.delete(oldCache)}catch{}
  let count=0
  const pkg=await unpack(boot.release,cache)
  const formats={svg:'image/svg+xml',jpg:'image/jpeg',webp:'image/webp',mp4:'video/mp4',mp3:'audio/mpeg',png:'image/png'}
- message('Loading brigade resources…',true)
- await Promise.all(boot.packs.map(async ([hash])=>{
-  const map=await unpack(hash,cache)
-  for(const [path,value] of Object.entries(map))urls[path]=URL.createObjectURL(new Blob([makeBlob(value)],{type:formats[path.split('.').pop()]}))
-  message('Loading brigade resources · '+(++count)+' of '+boot.packs.length,true)
- }))
+ const packs=boot.packs.slice()
+ const mb=Math.ceil(packs.reduce((n,p)=>n+p[1],0)/1000000)
+ message('Loading brigade resources · '+mb+' MB on the first visit…',true)
+ let failed
+ async function loadMore(){
+  while(!failed&&packs.length){
+   const [hash]=packs.shift()
+   try{
+    const files=await unpack(hash,cache)
+    for(const [path,value] of Object.entries(files)){
+     if(!urls[path])urls[path]=URL.createObjectURL(new Blob([makeBlob(value)],{type:formats[path.split('.').pop()]}))
+    }
+    if(!failed)message('Loading brigade resources · '+(++count)+' of '+boot.packs.length,true)
+   }catch(e){failed=failed||e}
+  }
+ }
+ await Promise.all([loadMore(),loadMore()])
+ if(failed)throw failed
  window.Wilcannia=Object.freeze({request,addPhoto,media,logout,user:boot.user,training:boot.training})
  const supply=s=>s.replace(/\b(?:media|photo)\/[a-zA-Z0-9_.\/-]+\.(?:webp|jpg|mp4|mp3|svg|png)\b/g,f=>media(f))
  const style=document.createElement('style');style.textContent=supply(pkg.css);document.head.append(style)
