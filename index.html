@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#08213e">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sCT6V/ZHFueffQFN9wWnuy+4KH/hT70XIjKuIHAe5y4=' blob:; connect-src https://xddepbnchjacjtaakpya.supabase.co; style-src 'unsafe-inline'; img-src blob: data: https://tile.openstreetmap.org; media-src blob:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YnhRUvD/HuKrx+cH1d9XOxZS4jGJ5hnPf/VC3zPU71A=' blob:; connect-src https://xddepbnchjacjtaakpya.supabase.co; style-src 'unsafe-inline'; img-src blob: data: https://tile.openstreetmap.org; media-src blob:; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>RFS Active · Wilcannia</title>
 <style id="loginStyle">
 *{box-sizing:border-box}body{margin:0;color:#112c48;background:#f1f4f8;font:16px/1.5 Inter,system-ui,-apple-system,Arial,sans-serif}header{background:#081f3a;color:white;border-top:5px solid #cf1834}
@@ -35,6 +35,7 @@ button.secondary{margin-top:9px;background:#edf3fa;color:#143b62}
 .left{background:linear-gradient(140deg,#08213e 0%,#113a5c 100%);border-bottom:5px solid #c01d35}
 .left .brigadeMark{display:flex;align-items:center;gap:13px;padding-bottom:35px;font-weight:750;color:white;font-size:.74rem;letter-spacing:.15em;line-height:1.45}.brigadeMark b{display:grid;place-items:center;width:46px;height:49px;background:#be1b34;clip-path:polygon(0 0,100% 0,100% 78%,50% 100%,0 78%);padding:0 0 3px;font-size:1.4rem;letter-spacing:0}
 @media(max-width:760px){.left .brigadeMark{display:none}.left h1 br{display:none}}
+.joining{grid-template-columns:32% 1fr;width:100%}.joining .left{justify-content:flex-start;gap:24px}.joining .left p{white-space:pre-line;line-height:2}.joining h1{font-size:clamp(2rem,3.3vw,2.95rem)}.joining .right{min-width:0;overflow-wrap:anywhere}.jId,.jGroup,#jNote{background:#f1f6fb;padding:14px 16px;border-radius:8px;margin-bottom:12px}.jId,#jNote{border-left:4px solid #265782}#jNote{white-space:pre-line;background:#fff5da;border-color:#d89d23}.joining small{display:block;color:#485f78;font-size:.83rem;font-weight:450;margin:4px 0}.joining a{font-weight:700}.joining summary{margin-bottom:16px}#joinForm label{display:block;font-size:.98rem;font-weight:680;margin:0 0 19px}#joinForm textarea{display:block;width:100%;padding:10px;border:1px solid #9caec0;color:#112c48;border-radius:6px;resize:vertical;font:400 16px/1.45 system-ui;margin-top:8px}.jCounter{text-align:right}#joinForm .jCheck{display:flex;font-size:.9rem;gap:10px;align-items:start;font-weight:500}#joinForm input{flex:none;width:18px;height:18px;accent-color:#124476}@media(max-width:760px){.joining{grid-template-columns:1fr}.joining .left{min-height:0}.joining h1{font-size:1.5rem}.joining .right{padding:20px}}
 </style>
 </head>
 <body>
@@ -48,7 +49,7 @@ button.secondary{margin-top:9px;background:#edf3fa;color:#143b62}
 <p>Check the live server, track appliances and manage your brigade training.</p>
 </section>
 <section class="right">
-<div class="cap">Member access</div>
+<div class="cap">Brigade access</div>
 <h2 id="title">Sign in to RFS Active</h2>
 <p id="instruction">Use the Discord account you joined Rural NSW with and the Roblox account you play on.</p>
 <div id="steps"></div><div id="feedback" role="status" aria-live="polite"></div>
@@ -58,7 +59,7 @@ button.secondary{margin-top:9px;background:#edf3fa;color:#143b62}
 <p>We verify your Discord membership, roles and Roblox profile through their official sign-in pages. We store the two account IDs, usernames and role information to link your attendance and training. Approved instructors can see submissions in their courses. We never ask for your passwords.</p>
 <p>GitHub Pages delivers this sign-in screen. Our Supabase project in Sydney handles account linking, training and operations. Discord and Roblox handle their own sign-in screens. We discard provider access tokens after identity verification. Portal sessions expire after eight hours.</p>
 <p>Street maps request tiles from OpenStreetMap. Directions open Google Maps with the station and game grid coordinates. These locations are approximate and for Roblox only.</p>
-<p>We keep your application, responses, instructor notes, bookings and awards as a brigade record. Instructors see the courses assigned to them. The portal owner manages access. Command and FireCom can see crew assignments and in-game situation reports. Drafts and downloaded course materials can remain on your device. Clear site data after using a shared device.</p>
+<p>The portal owner reviews membership applications. Acceptance checks the linked Roblox group and adds starter roles in Discord. We keep your application, responses, instructor notes, bookings and awards as a brigade record. Instructors see the courses assigned to them. The portal owner manages access. Command and FireCom can see crew assignments and in-game situation reports. Drafts and downloaded course materials can remain on your device. Clear site data after using a shared device.</p>
 <p>Sign out on shared devices. Contact brigade command through Rural NSW Discord for access, corrections or removal. Training and awards are for this Roblox community only.</p></details>
 <details id="terms"><summary>Terms of use</summary>
 <p>This is a volunteer-run portal for Rural NSW Roblox roleplay. Its records apply only to our game. For an actual emergency in Australia call Triple Zero (000).</p>
@@ -136,7 +137,7 @@ async function confirmLink(v){
  clear();store.setItem(tokenKey,result.token)
  await open()
 }
-const validSection=x=>typeof x==='string'&&/^#(?:courses|requests(?:\/[a-f0-9-]{36})?|course\/[A-Z0-9]{1,10}|overview|incidents|firecom|fleet|members|pathway|settings|history|connection)$/.test(x)
+const validSection=x=>typeof x==='string'&&/^#(?:courses|requests(?:\/[a-f0-9-]{36})?|course\/[A-Z0-9]{1,10}|overview|incidents|firecom|fleet|members|pathway|settings|history|connection|applications|apply)$/.test(x)
 async function run(){
  const tab=param.get('info')
  if(['terms','privacy'].includes(tab)){
@@ -171,7 +172,15 @@ async function run(){
  }
  const health=await (await check(await http('/health'))).json()
  if(!health.ready){message('Brigade sign-in is being connected. Existing training records are safe.');button('Check again',()=>location.reload());return}
- button('Continue with Discord →',start)
+ if(location.hash==='#apply'){
+  text('title','Apply for membership')
+  text('instruction','Join the Rural NSW Discord server first. Verify both accounts, then complete a short application for Wilcannia HQ Brigade.')
+  button('Verify Discord and apply →',start)
+  button('Member sign-in',()=>location.assign('/'),true)
+ }else{
+  button('Continue with Discord →',start)
+  button('Apply for membership',()=>{history.replaceState(null,'','/#apply');location.reload()},true)
+ }
  get('walkthrough').hidden=false
 }
 async function unpack(hash,cache){
@@ -214,11 +223,77 @@ async function logout(){
  try{await caches.delete(cacheName)}catch{}
  location.replace('/')
 }
+function applicant({identity:u,entry:r}){
+ const status=r?.status||'new',editing=['new','changes','withdrawn'].includes(status)
+ history.replaceState(null,'','/#apply')
+ const card=get('steps')
+ document.querySelector('.box').classList.add('joining')
+ document.querySelector('.left>p').textContent='01   Verify your accounts     ✓\n02   Apply to the brigade\n03   Command review\n04   Member access'
+ document.querySelector('.right>.cap').textContent=r?'Application · '+r.id.slice(0,8).toUpperCase():'New member · Wilcannia'
+ text('title',({new:'Join Wilcannia HQ',changes:'Update your application',withdrawn:'Application withdrawn',pending:'Awaiting review',declined:'Application declined',approved:'Membership approved',active:'Check your access'})[status])
+ text('instruction',editing?'Tell us about your play in Rural NSW. Leave out your real name, age, address and contact details.':({pending:'Your application is with the brigade owner. Return here to check the decision.',declined:'Contact brigade command in Rural NSW if you want a review.',approved:r.roblox_state==='waiting'?'We couldn’t find your request. Join the group below on the linked Roblox account, then check again.':'We’re checking your Roblox rank and Discord roles. Member access opens once both are confirmed.',active:'Sign out and sign in again to refresh your roles. If access is still unavailable, contact command.'})[status])
+ get('actions').replaceChildren()
+ message('')
+ card.innerHTML=`<div class="jId"><b id="jUser"></b><small id="jId"></small></div><div id="jNote" hidden></div><div id="jContent"></div>`
+ text('jUser',u.handle+' · @'+u.username)
+ text('jId','Roblox '+u.roblox+'  /  Discord '+u.discord)
+ if(r?.note){get('jNote').hidden=false;text('jNote','Command feedback\n'+r.note)}
+ const content=get('jContent')
+ const group='<a href="https://www.roblox.com/communities/8206508" target="_blank" rel="noopener noreferrer">Open the NSW Rural Fire Service group on Roblox ↗</a>'
+ const fields=[['reason','Why would you like to join Wilcannia HQ?',40,900,'What interests you about the brigade? Previous experience is optional.'],['availability','When can you usually play?',8,240,'Include days, approximate times and time zone.'],['radio','You hear an urgent call while a friend asks you to take a truck. What do you do?',40,900,'Explain what you would say on the radio and whose direction you would follow.']]
+ let busy=false
+ const send=async(action,obj={})=>{
+  if(busy)return
+  busy=true
+  const controls=[...document.querySelectorAll('#actions button,#joinForm button')]
+  controls.forEach(b=>b.disabled=true)
+  const wasEditing=editing
+  try{
+   message('Saving…',true)
+   const res=await check(await request('/api/admissions',{method:'POST',body:JSON.stringify({action,rev:r?.rev||0,...obj})}))
+   applicant(await res.json())
+   get('title').scrollIntoView({block:'center'})
+  }catch(e){message(e.message);controls.forEach(b=>b.disabled=false);get('feedback').scrollIntoView({block:'center'})}
+  finally{busy=false}
+ }
+ if(editing){
+  content.innerHTML=`<form id="joinForm" autocomplete="off">${fields.map(([key,label,min,max,hint])=>`<label>${label}<small>${hint}</small><textarea name="${key}" required minlength="${min}" maxlength="${max}" rows="${key==='availability'?2:4}"></textarea><small class="jCounter" id="j-${key}"></small></label>`).join('')}<div class="jGroup">${group}<small>Choose Join Community. Leave the request pending while we review your application.</small></div>
+  <label class="jCheck"><input type="checkbox" name="joined" required>I’m in the group or have requested to join on this Roblox account.</label>
+  <label class="jCheck"><input type="checkbox" name="conduct" required>I’ll follow the server rules, respect other players, keep radio traffic clear and follow crew directions.</label>
+  <button type="submit">${status==='changes'?'Resubmit application':'Submit application'}</button></form>`
+  const form=get('joinForm')
+  for(const [k,,min,max] of fields){
+   const field=form.elements.namedItem(k)
+   field.value=r?.answers?.[k]||''
+   field.oninput=()=>{const n=field.value.trim().length;text('j-'+k,n<min?(min-n)+' characters to go':n+' / '+max)}
+   field.oninput()
+  }
+  form.onsubmit=e=>{
+   e.preventDefault()
+   const d=new FormData(form)
+   send('submit',{reason:d.get('reason'),radio:d.get('radio'),availability:d.get('availability'),joined:d.has('joined'),conduct:d.has('conduct')})
+  }
+ }else{
+  content.innerHTML=`<small>Submitted ${new Date(r.submitted).toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'})}</small>${status==='approved'?`<div class="jGroup"><b>Roblox · ${['member','higher'].includes(r.roblox_state)?'Confirmed':'Pending'}</b><br><b>Discord · ${r.discord_state==='verified'?'Confirmed':'Pending'}</b></div>`:''}${['approved','pending'].includes(status)?group:''}<details><summary>View my responses</summary></details>`
+  const d=content.querySelector('details')
+  for(const [k,label] of fields){
+   const h=document.createElement('b'),p=document.createElement('p')
+   h.textContent=label;p.textContent=r.answers[k];d.append(h,p)
+  }
+  if(status==='approved'&&r.roblox_state==='waiting')button('I’ve requested to join · Check again',()=>send('joined'))
+  button('Refresh status',()=>location.reload(),false)
+  if(status==='pending')button('Withdraw application',()=>{if(confirm('Withdraw this application?'))return send('withdraw');get('actions').querySelectorAll('button').forEach(b=>b.disabled=false)},true)
+ }
+ button('Sign out',logout,true)
+}
+
 async function open(){
  text('title','Opening Wilcannia');get('actions').replaceChildren();message('Checking your service record…',true)
  const next=store.getItem('wil.section')
  if(validSection(next)){history.replaceState(null,'','/'+next);store.removeItem('wil.section')}
  const boot=await (await check(await http('/bootstrap',{},true))).json()
+ if(boot.applicant)return applicant(boot)
+ if(location.hash==='#apply')history.replaceState(null,'','/#overview')
  let cache
  try{cache=await caches.open(cacheName);await caches.delete(oldCache)}catch{}
  let count=0
