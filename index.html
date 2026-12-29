@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#08213e">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OT/Mk2AG8lkWXsZHZ5REHRJqunT1nFUpsNg8NWwRslk=' blob:; connect-src https://xddepbnchjacjtaakpya.supabase.co; style-src 'unsafe-inline'; img-src blob: data: https://tile.openstreetmap.org; media-src blob:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sCT6V/ZHFueffQFN9wWnuy+4KH/hT70XIjKuIHAe5y4=' blob:; connect-src https://xddepbnchjacjtaakpya.supabase.co; style-src 'unsafe-inline'; img-src blob: data: https://tile.openstreetmap.org; media-src blob:; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>RFS Active · Wilcannia</title>
 <style id="loginStyle">
 *{box-sizing:border-box}body{margin:0;color:#112c48;background:#f1f4f8;font:16px/1.5 Inter,system-ui,-apple-system,Arial,sans-serif}header{background:#081f3a;color:white;border-top:5px solid #cf1834}
@@ -136,6 +136,7 @@ async function confirmLink(v){
  clear();store.setItem(tokenKey,result.token)
  await open()
 }
+const validSection=x=>typeof x==='string'&&/^#(?:courses|requests(?:\/[a-f0-9-]{36})?|course\/[A-Z0-9]{1,10}|overview|incidents|firecom|fleet|members|pathway|settings|history|connection)$/.test(x)
 async function run(){
  const tab=param.get('info')
  if(['terms','privacy'].includes(tab)){
@@ -147,7 +148,7 @@ async function run(){
    button('Back to sign-in',()=>location.assign('/'),true)
    return
  }
- if(['#courses','#requests','#overview','#incidents','#firecom','#fleet','#members','#pathway','#settings','#history'].includes(location.hash))store.setItem('wil.section',location.hash)
+ if(validSection(location.hash))store.setItem('wil.section',location.hash)
  steps(0)
  if(param.has('provider')){
   history.replaceState(null,'','/')
@@ -216,7 +217,7 @@ async function logout(){
 async function open(){
  text('title','Opening Wilcannia');get('actions').replaceChildren();message('Checking your service record…',true)
  const next=store.getItem('wil.section')
- if(['#courses','#requests','#overview','#incidents','#firecom','#fleet','#members','#pathway','#settings','#history'].includes(next)){history.replaceState(null,'','/'+next);store.removeItem('wil.section')}
+ if(validSection(next)){history.replaceState(null,'','/'+next);store.removeItem('wil.section')}
  const boot=await (await check(await http('/bootstrap',{},true))).json()
  let cache
  try{cache=await caches.open(cacheName);await caches.delete(oldCache)}catch{}
