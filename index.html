@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#08213e">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-juJQZ/LtS5GoLwYXX+uPfM1IGGHGLZlSmHUGfJYc2YE=' blob:; connect-src https://xddepbnchjacjtaakpya.supabase.co; style-src 'unsafe-inline'; img-src blob: data:; media-src blob:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OT/Mk2AG8lkWXsZHZ5REHRJqunT1nFUpsNg8NWwRslk=' blob:; connect-src https://xddepbnchjacjtaakpya.supabase.co; style-src 'unsafe-inline'; img-src blob: data: https://tile.openstreetmap.org; media-src blob:; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>RFS Active · Wilcannia</title>
 <style id="loginStyle">
 *{box-sizing:border-box}body{margin:0;color:#112c48;background:#f1f4f8;font:16px/1.5 Inter,system-ui,-apple-system,Arial,sans-serif}header{background:#081f3a;color:white;border-top:5px solid #cf1834}
@@ -32,6 +32,9 @@ button.secondary{margin-top:9px;background:#edf3fa;color:#143b62}
 .right summary{cursor:pointer;font-weight:650}footer{padding:16px 0 32px;font-size:.84rem;color:#526577;text-align:center}a{color:#12528b}
 @media(max-width:760px){header .shell{height:68px}header b{font-size:1.3rem}header span{font-size:.76rem}.box{max-width:530px;grid-template-columns:1fr}.left{min-height:128px}.left p{display:none}h1{font-size:2.1rem;margin-bottom:0}.left div br{display:none}.right{padding:24px}main{padding:22px 0}}
 .legal{font-size:.84rem;margin:16px 0 0}.legal a{color:#174d83}.right summary{cursor:pointer;font-weight:600}.right details[open]{font-size:.95rem}.right details p{overflow-wrap:anywhere}.right .legal a:focus-visible{outline:2px solid currentColor}
+.left{background:linear-gradient(140deg,#08213e 0%,#113a5c 100%);border-bottom:5px solid #c01d35}
+.left .brigadeMark{display:flex;align-items:center;gap:13px;padding-bottom:35px;font-weight:750;color:white;font-size:.74rem;letter-spacing:.15em;line-height:1.45}.brigadeMark b{display:grid;place-items:center;width:46px;height:49px;background:#be1b34;clip-path:polygon(0 0,100% 0,100% 78%,50% 100%,0 78%);padding:0 0 3px;font-size:1.4rem;letter-spacing:0}
+@media(max-width:760px){.left .brigadeMark{display:none}.left h1 br{display:none}}
 </style>
 </head>
 <body>
@@ -40,16 +43,9 @@ button.secondary{margin-top:9px;background:#edf3fa;color:#143b62}
 <main class="shell">
 <article class="box">
 <section class="left">
-<svg viewBox="0 0 500 580" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#d0e2f4" opacity=".15"/></pattern><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#082441"/><stop offset=".53" stop-color="#082441" stop-opacity=".08"/><stop offset="1" stop-color="#082441"/></linearGradient></defs>
-<rect width="500" height="580" fill="url(#grid)"/>
-<path d="M440 -20Q270 110 383 162T363 255Q244 245 345 312Q414 369 301 360C185 362 370 445 234 473Q145 479 174 603" stroke="#327394" fill="none" stroke-width="21"/>
-<g fill="none" stroke="#90b6c9" stroke-width="2" opacity=".65" transform="rotate(-28 260 300)"><path d="M-70 225L150 297H542M168 199V360H315V190M340 188H145M203 164V335M242 360V192M277 185V360M138 223H329M125 261H343M122 331H325M242 360L-30 584M301 356L469 568"/><path d="M-61 215L148 295H542" stroke-width="6"/></g>
-<rect width="500" height="580" fill="url(#fade)"/>
-<circle cx="246" cy="303" r="22" stroke="#ff7a89" fill="#bd193c" fill-opacity=".45"/><circle cx="246" cy="303" r="9" fill="#fff" stroke="#c61936" stroke-width="4"/>
-</svg>
+<div class="brigadeMark" aria-hidden="true"><b>W</b><span>WILCANNIA<br>HQ BRIGADE</span></div>
 <div><div class="cap">Rural NSW · Far West District</div><h1>Wilcannia<br> HQ Brigade</h1></div>
-<p>Train with your crew, check your next practical and keep your service record in one place.</p>
+<p>Check the live server, track appliances and manage your brigade training.</p>
 </section>
 <section class="right">
 <div class="cap">Member access</div>
@@ -61,11 +57,12 @@ button.secondary{margin-top:9px;background:#edf3fa;color:#143b62}
 <details id="privacy"><summary>Privacy and account data</summary>
 <p>We verify your Discord membership, roles and Roblox profile through their official sign-in pages. We store the two account IDs, usernames and role information to link your attendance and training. Approved instructors can see submissions in their courses. We never ask for your passwords.</p>
 <p>GitHub Pages delivers this sign-in screen. Our Supabase project in Sydney handles account linking, training and operations. Discord and Roblox handle their own sign-in screens. We discard provider access tokens after identity verification. Portal sessions expire after eight hours.</p>
-<p>We keep your application, responses, instructor notes, bookings and awards as a brigade record. Instructors see the courses assigned to them. Brigade command can manage access and review records. Drafts and downloaded course materials can remain on your device. Clear site data after using a shared device.</p>
+<p>Street maps request tiles from OpenStreetMap. Directions open Google Maps with the station and game grid coordinates. These locations are approximate and for Roblox only.</p>
+<p>We keep your application, responses, instructor notes, bookings and awards as a brigade record. Instructors see the courses assigned to them. The portal owner manages access. Command and FireCom can see crew assignments and in-game situation reports. Drafts and downloaded course materials can remain on your device. Clear site data after using a shared device.</p>
 <p>Sign out on shared devices. Contact brigade command through Rural NSW Discord for access, corrections or removal. Training and awards are for this Roblox community only.</p></details>
 <details id="terms"><summary>Terms of use</summary>
 <p>This is a volunteer-run portal for Rural NSW Roblox roleplay. Its records apply only to our game. For an actual emergency in Australia call Triple Zero (000).</p>
-<p>Use your own accounts and complete your own assessments. Follow the group rules, Discord terms and Roblox terms. Keep other members’ records private. Upload only material you can share, and leave personal information out of reports.</p>
+<p>Use your own accounts and complete your own assessments. Follow the group rules, Discord terms and Roblox terms. Keep other members’ records private. Keep personal information out of reports.</p>
 <p>Instructors may ask you to repeat an assessment. Brigade command can restrict access for misuse. Contact brigade command in Rural NSW Discord for help or a review.</p></details>
 <p class="legal"><span id="walkthrough" hidden><a href="/wilcannia-login.mp4" target="_blank" rel="noopener noreferrer">Sign-in guide (42 sec)</a> · </span><a href="/?info=privacy">Privacy</a> · <a href="/?info=terms">Terms of use</a></p>
 </section>
@@ -150,7 +147,7 @@ async function run(){
    button('Back to sign-in',()=>location.assign('/'),true)
    return
  }
- if(['#courses','#requests'].includes(location.hash))store.setItem('wil.section',location.hash)
+ if(['#courses','#requests','#overview','#incidents','#firecom','#fleet','#members','#pathway','#settings','#history'].includes(location.hash))store.setItem('wil.section',location.hash)
  steps(0)
  if(param.has('provider')){
   history.replaceState(null,'','/')
@@ -206,18 +203,9 @@ function makeBlob(s){
  for(let i=0;i<out.length;i++)out[i]=decoded.charCodeAt(i)
  return out
 }
-function addPhoto(id,bytes){urls['/api/photos?id='+id]=URL.createObjectURL(new Blob([bytes],{type:'image/jpeg'}))}
 async function request(path,opts){
  if(!path.startsWith('/api/'))throw Error('Unavailable')
- const r=await http(path,opts,true)
- if(r.ok&&path==='/api/records'&&!opts?.method){
-  const v=await r.clone().json()
-  await Promise.all((v.record?.photos||[]).map(async p=>{
-   const id=p.src?.match(/^\/api\/photos\?id=([a-f0-9-]{36})$/)?.[1]
-   if(id&&!urls[p.src]){const res=await http(p.src,{},true);if(res.ok)addPhoto(id,await res.blob())}
-  }))
- }
- return r
+ return http(path,opts,true)
 }
 async function logout(){
  try{await http('/signout',{method:'POST'},true)}catch{}
@@ -228,16 +216,25 @@ async function logout(){
 async function open(){
  text('title','Opening Wilcannia');get('actions').replaceChildren();message('Checking your service record…',true)
  const next=store.getItem('wil.section')
- if(['#courses','#requests'].includes(next)){history.replaceState(null,'','/'+next);store.removeItem('wil.section')}
+ if(['#courses','#requests','#overview','#incidents','#firecom','#fleet','#members','#pathway','#settings','#history'].includes(next)){history.replaceState(null,'','/'+next);store.removeItem('wil.section')}
  const boot=await (await check(await http('/bootstrap',{},true))).json()
  let cache
  try{cache=await caches.open(cacheName);await caches.delete(oldCache)}catch{}
  let count=0
  const pkg=await unpack(boot.release,cache)
  const formats={svg:'image/svg+xml',jpg:'image/jpeg',webp:'image/webp',mp4:'video/mp4',mp3:'audio/mpeg',png:'image/png'}
+ if(pkg.mark)urls['media/district.webp']='data:image/webp;base64,'+pkg.mark
+ let pending
+ async function loadMedia(){
+  if(pending)return pending
+  pending=downloadMedia().catch(e=>{pending=null;throw e})
+  return pending
+ }
+ async function downloadMedia(){
+ count=0
  const packs=boot.packs.slice()
  const mb=Math.ceil(packs.reduce((n,p)=>n+p[1],0)/1000000)
- message('Loading brigade resources · '+mb+' MB on the first visit…',true)
+ if(!pkg.lazy)message('Loading brigade resources · '+mb+' MB on the first visit…',true)
  let failed
  async function loadMore(){
   while(!failed&&packs.length){
@@ -247,13 +244,15 @@ async function open(){
     for(const [path,value] of Object.entries(files)){
      if(!urls[path])urls[path]=URL.createObjectURL(new Blob([makeBlob(value)],{type:formats[path.split('.').pop()]}))
     }
-    if(!failed)message('Loading brigade resources · '+(++count)+' of '+boot.packs.length,true)
+    if(!failed&&!pkg.lazy)message('Loading brigade resources · '+(++count)+' of '+boot.packs.length,true)
    }catch(e){failed=failed||e}
   }
  }
  await Promise.all([loadMore(),loadMore()])
  if(failed)throw failed
- window.Wilcannia=Object.freeze({request,addPhoto,media,logout,user:boot.user,training:boot.training})
+ }
+ if(!pkg.lazy)await loadMedia()
+ window.Wilcannia=Object.freeze({request,media,loadMedia,logout,user:boot.user,training:boot.training})
  const supply=s=>s.replace(/\b(?:media|photo)\/[a-zA-Z0-9_.\/-]+\.(?:webp|jpg|mp4|mp3|svg|png)\b/g,f=>media(f))
  const style=document.createElement('style');style.textContent=supply(pkg.css);document.head.append(style)
  get('loginStyle').remove();get('login').remove();get('app').hidden=false
