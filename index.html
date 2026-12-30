@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#08213e">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-F+1OE4/pP3/wXYrlhSOiSjApBU/p2U+zZzEvfs5s4hU=' blob:; connect-src https://xddepbnchjacjtaakpya.supabase.co; style-src 'unsafe-inline'; img-src blob: data: https://tile.openstreetmap.org; media-src blob:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-c41NJkKVSKWydSGc+z+6qRaL4yAzOQhr8IFJw+nuWX4=' blob:; connect-src https://xddepbnchjacjtaakpya.supabase.co; style-src 'unsafe-inline'; img-src blob: data: https://tile.openstreetmap.org; media-src blob:; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>RFS Active · Wilcannia</title>
 <style id="loginStyle">
 *{box-sizing:border-box}body{margin:0;color:#112c48;background:#f1f4f8;font:16px/1.5 Inter,system-ui,-apple-system,Arial,sans-serif}header{background:#081f3a;color:white;border-top:5px solid #cf1834}
@@ -37,6 +37,7 @@ button.secondary{margin-top:9px;background:#edf3fa;color:#143b62}
 @media(max-width:760px){.left .brigadeMark{display:none}.left h1 br{display:none}}
 .joining{grid-template-columns:32% 1fr;width:100%}.joining .left{justify-content:flex-start;gap:24px}.joining .left p{white-space:pre-line;line-height:2}.joining h1{font-size:clamp(2rem,3.3vw,2.95rem)}.joining .right{min-width:0;overflow-wrap:anywhere}.jId,.jGroup,#jNote{background:#f1f6fb;padding:14px 16px;border-radius:8px;margin-bottom:12px}.jId,#jNote{border-left:4px solid #265782}#jNote{white-space:pre-line;background:#fff5da;border-color:#d89d23}.joining small{display:block;color:#485f78;font-size:.83rem;font-weight:450;margin:4px 0}.joining a{font-weight:700}.joining summary{margin-bottom:16px}#joinForm label{display:block;font-size:.98rem;font-weight:680;margin:0 0 19px}#joinForm textarea{display:block;width:100%;padding:10px;border:1px solid #9caec0;color:#112c48;border-radius:6px;resize:vertical;font:400 16px/1.45 system-ui;margin-top:8px}.jCounter{text-align:right}#joinForm .jCheck{display:flex;font-size:.9rem;gap:10px;align-items:start;font-weight:500}#joinForm input{flex:none;width:18px;height:18px;accent-color:#124476}@media(max-width:760px){.joining{grid-template-columns:1fr}.joining .left{min-height:0}.joining h1{font-size:1.5rem}.joining .right{padding:20px}}
 .joining #joinForm [hidden]{display:none!important}.joining #joinForm fieldset{margin:18px 0;border:1px solid #b9c7d4;padding:14px;border-radius:6px}.joining legend{font-weight:bold}.joining select{width:100%;border:1px solid #9aafbf;padding:12px;color:#162d42;background:white;border-radius:5px;font:inherit}.joining .enPanel{border-left:4px solid #106f77;background:#f1f7fa;color:#18344c;padding:16px;margin:18px 0;font-size:15px;line-height:1.55}.joining .enPanel p{margin:7px 0;line-height:1.55;color:inherit}.joining #joinState{display:block;margin-top:8px;font-weight:700}.joining input[type=radio]{min-width:18px;width:18px;height:18px;accent-color:#005d71}.joining #verifyJoin{margin-top:11px}.joining #wordCount{display:block;text-align:right}
+.joining .rvNotice{padding:14px 16px;background:#ecf5fc;color:#183b5d;border-left:4px solid #1f6094;border-radius:5px;font-size:1rem;line-height:1.56}.joining #joinForm .reviewHelp select{display:block;min-width:0;width:100%;max-width:100%;font-size:16px;min-height:46px;white-space:normal}.joining #joinForm .reviewHelp{min-width:0;max-width:100%}
 </style>
 </head>
 <body>
@@ -61,6 +62,7 @@ button.secondary{margin-top:9px;background:#edf3fa;color:#143b62}
 <p>GitHub Pages delivers this sign-in screen. Our Supabase project in Sydney handles account linking, training and operations. Discord and Roblox handle their own sign-in screens. We discard provider access tokens after identity verification. Portal sessions expire after eight hours.</p>
 <p>Street maps request tiles from OpenStreetMap. Directions open Google Maps with the station and game grid coordinates. These locations are approximate and for Roblox only.</p>
 <p>The portal owner reviews membership applications. Acceptance checks the linked Roblox group and adds starter roles in Discord. We keep your application, responses, instructor notes, bookings and awards as a brigade record. Instructors see the courses assigned to them. The portal owner manages access. Command and FireCom can see crew assignments and in-game situation reports. Drafts and downloaded course materials can remain on your device. Clear site data after using a shared device.</p>
+<p>Membership and training applications, written revisions and assessments ask what help you used. When you start answering, this page counts pastes (including pastes of at least 80 characters), times hidden and seconds away. Summaries accompany your submission. We check your submitted words for explicit assistant text or share links. The owner reviews applications and authorised instructors review their assigned courses. The portal does not read your clipboard, track other sites or send responses to an outside AI detector. Activity alone cannot cause a rejection. Ask command about any unexpected record.</p>
 <p>Sign out on shared devices. Contact brigade command through Rural NSW Discord for access, corrections or removal. Training and awards are for this Roblox community only.</p></details>
 <details id="terms"><summary>Terms of use</summary>
 <p>This is a volunteer-run portal for Rural NSW Roblox roleplay. Its records apply only to our game. For an actual emergency in Australia call Triple Zero (000).</p>
@@ -138,7 +140,7 @@ async function confirmLink(v){
  clear();store.setItem(tokenKey,result.token)
  await open()
 }
-const validSection=x=>typeof x==='string'&&/^#(?:courses|requests(?:\/[a-f0-9-]{36})?|course\/[A-Z0-9]{1,10}|overview|incidents|firecom|firelog|fleet|members|pathway|settings|history|connection|applications|apply)$/.test(x)
+const validSection=x=>typeof x==='string'&&/^#(?:courses|requests(?:\/[a-f0-9-]{36})?|course\/[A-Z0-9]{1,10}(?:\/preview)?|overview|incidents|firecom|firelog|fleet|members|pathway|settings|history|connection|applications|apply)$/.test(x)
 async function run(){
  const tab=param.get('info')
  if(['terms','privacy'].includes(tab)){
@@ -225,6 +227,64 @@ async function logout(){
  location.replace('/')
 }
 function applicant({identity:u,entry:r}){
+// Observe only a disclosed application or assessment, never clipboard contents or other sites.
+function workActivity(){
+ let active='',state=null,hiddenSince=null,paste=null
+ const stored=k=>'wil.activity.29.'+k
+ const persist=()=>{if(active&&state)try{sessionStorage.setItem(stored(active),JSON.stringify(state))}catch{}}
+ function activate(k){
+  if(active===k)return
+  if(active)persist()
+  active=k;hiddenSince=null;paste=null
+  state={v:1,started:false,hidden:0,away:0,pastes:0,large:0,help:''}
+  if(k)try{
+   const prior=JSON.parse(sessionStorage.getItem(stored(k)))
+   if(prior?.v===1)state=prior
+  }catch{}
+ }
+ function changed(){
+  if(!active||!state.started)return
+  if(document.hidden){
+   if(hiddenSince===null){hiddenSince=Date.now();state.hidden++;persist()}
+  }else if(hiddenSince!==null){
+   state.away+=Math.max(0,Math.round((Date.now()-hiddenSince)/1000));hiddenSince=null;persist()
+  }
+ }
+ function watch(e){
+  if(!active)return
+  const el=e.target
+  if(!el?.matches?.('textarea[name="reason"],textarea[name="detail"],textarea[name="written"],[data-draft="writeup"],[data-draft="num"],#joinForm [name="experience"],#joinForm [name="panel"],[name="workHelp"]'))return
+  state.started=true
+  if(e.type==='paste'){
+   state.pastes++;paste={el,len:el.value.length-Math.max(0,el.selectionEnd-el.selectionStart)}
+  }else{
+   if(el.name==='workHelp')state.help=el.value
+   if(paste?.el===el&&e.inputType==='insertFromPaste'&&el.value.length-paste.len>=80)state.large++
+   paste=null
+  }
+  persist()
+ }
+ document.addEventListener?.('visibilitychange',changed)
+ document.addEventListener?.('input',watch,true)
+ document.addEventListener?.('paste',watch,true)
+ document.addEventListener?.('click',e=>{if(active&&e.target.closest?.('.courseWork [data-action="pick"],.courseWork [data-action="examStep"]')){state.started=true;persist()}},true)
+ function report(help){
+  if(!active)return null
+  if(help)state.help=help
+  persist()
+  return {v:1,help:state.help,hidden:state.hidden,away:state.away,pastes:state.pastes,large:state.large}
+ }
+ function clear(){
+  if(active)try{sessionStorage.removeItem(stored(active))}catch{}
+  state=null;active='';hiddenSince=null;paste=null
+ }
+ const choices=[['','Choose an answer'],['own','I wrote it myself'],['tools','I used spelling, translation or access tools'],['ai','I used AI to draft or rewrite part of it'],['other','I had other help or want to explain privately']]
+ const declare=()=>`<label class="reviewHelp">How did you prepare your answer?<select name="workHelp" required>${choices.map(([k,v])=>`<option value="${k}" ${state?.help===k?'selected':''}>${v}</option>`).join('')}</select></label>`
+ const notice=`<p class="rvNotice"><strong>Use your own words.</strong> After you start, we count pastes, times this page is hidden and seconds away. We check submitted text for copied assistant wording. Reviewers can ask about it. Switching apps or using writing tools never fails you automatically. We can’t see other tabs or read your clipboard.</p>`
+ return {activate,report,clear,declare,notice}
+}
+
+ const integrity=applicant.activity??=workActivity()
  const status=r?.status||'new',editing=['new','changes','withdrawn'].includes(status)||status==='declined'&&r?.answers?.screen==='group'
  history.replaceState(null,'','/#apply')
  const card=get('steps')
@@ -257,13 +317,15 @@ function applicant({identity:u,entry:r}){
   }catch(e){message(e.message);controls.forEach(b=>b.disabled=false);get('feedback').scrollIntoView({block:'center'})}
   finally{busy=false}
  }
+ if(!editing)integrity.clear()
  if(editing){
+  integrity.activate('join.'+u.discord+'.'+u.roblox+'.'+(r?.rev||0))
   content.innerHTML=`<section class="enPanel"><b>Wilcannia HQ · Membership brief</b>
   <p>You’ll be part of a Roblox brigade, helping a crew respond to grassfires, village jobs and other calls in Wilcannia. You can join with no previous experience.</p>
   <p>After induction, complete Bush Firefighter theory and attend your booked practical. MI alone doesn’t let you join a station drill or turn out.</p>
   <p><strong>Wait for your crew leader to assign you to a truck before boarding.</strong> Leave the radio clear for urgent traffic and report a hazard as soon as you spot it.</p></section>
   <div class="jGroup">${group}<small>Already in the community? We’ll check your membership. Otherwise request to join on the linked account before submitting. A missing request or an incorrect panel answer means automatic decline.</small><button type="button" id="verifyJoin">Check my Roblox request</button><span id="joinState" role="status"></span></div>
-  <form id="joinForm" autocomplete="off">
+  <form id="joinForm" autocomplete="off">${integrity.notice}
   <label>Why do you want to join the NSW Rural Fire Service in Rural NSW?<textarea name="reason" rows="3" required maxlength="1200" aria-describedby="wordCount"></textarea><small id="wordCount" aria-live="polite"></small></label>
   <label>Do you have emergency services, volunteering or community service experience in real life or in a game?
   <select required name="experience"><option value="">Choose one</option><option value="no">No previous experience</option><option value="yes">Yes</option></select></label>
@@ -273,6 +335,7 @@ function applicant({identity:u,entry:r}){
   <div class="enPanel"><b>Optional support</b><p>Would a health condition, learning need or anything else affect how you take part? You can ask for a private chat about adjustments like written instructions or extra time. Leave out diagnoses and medical details. This choice has no effect on the automatic checks.</p>
   <label class="jCheck"><input type="checkbox" name="checkIn">I’d like a private check-in with the brigade owner.</label></div>
   <div class="enPanel"><b>Brigade code of conduct</b><p>Treat others with respect. Follow server rules and crew directions. Keep private details private. Use radio and equipment only for assigned tasks. Report unsafe behaviour to command.</p></div>
+  ${integrity.declare()}
   <label class="jCheck"><input type="checkbox" name="conduct" required>I’ve read and agree to the brigade code of conduct.</label>
   <button type="submit">${status==='changes'?'Resubmit application':'Submit application'}</button></form>`
   const form=get('joinForm'),f=form.elements,a=r?.answers||{}
@@ -297,7 +360,7 @@ function applicant({identity:u,entry:r}){
   form.onsubmit=e=>{
    e.preventDefault()
    const d=new FormData(form)
-   send('submit',{edition:27,reason:d.get('reason'),experience:d.get('experience'),detail:d.get('detail'),panel:d.get('panel'),checkIn:d.has('checkIn'),conduct:d.has('conduct')})
+   send('submit',{edition:27,review:integrity.report(d.get('workHelp')),reason:d.get('reason'),experience:d.get('experience'),detail:d.get('detail'),panel:d.get('panel'),checkIn:d.has('checkIn'),conduct:d.has('conduct')})
   }
 
  }else{
@@ -327,35 +390,36 @@ async function open(){
  const pkg=await unpack(boot.release,cache)
  const formats={svg:'image/svg+xml',jpg:'image/jpeg',webp:'image/webp',mp4:'video/mp4',mp3:'audio/mpeg',png:'image/png'}
  if(pkg.mark)urls['media/district.webp']='data:image/webp;base64,'+pkg.mark
- let pending
- async function loadMedia(){
-  if(pending)return pending
-  pending=downloadMedia().catch(e=>{pending=null;throw e})
-  return pending
- }
- async function downloadMedia(){
- count=0
- const packs=boot.packs.slice()
- const mb=Math.ceil(packs.reduce((n,p)=>n+p[1],0)/1000000)
- if(!pkg.lazy)message('Loading brigade resources · '+mb+' MB on the first visit…',true)
- let failed
- async function loadMore(){
-  while(!failed&&packs.length){
-   const [hash]=packs.shift()
-   try{
-    const files=await unpack(hash,cache)
+ // Only request a pack once a member reaches a picture that uses it.
+ const packJobs=new Map(),todo=[]
+ let running=0
+ function pump(){
+  while(running<2&&todo.length){
+   const {i,resolve,reject}=todo.shift();running++
+   unpack(boot.packs[i][0],cache).then(files=>{
     for(const [path,value] of Object.entries(files)){
      if(!urls[path])urls[path]=URL.createObjectURL(new Blob([makeBlob(value)],{type:formats[path.split('.').pop()]}))
     }
-    if(!failed&&!pkg.lazy)message('Loading brigade resources · '+(++count)+' of '+boot.packs.length,true)
-   }catch(e){failed=failed||e}
+    resolve()
+   }).catch(e=>{packJobs.delete(i);reject(e)}).finally(()=>{running--;pump()})
   }
  }
- await Promise.all([loadMore(),loadMore()])
- if(failed)throw failed
+ function pack(i){
+  if(!packJobs.has(i))packJobs.set(i,new Promise((resolve,reject)=>{todo.push({i,resolve,reject});pump()}))
+  return packJobs.get(i)
  }
+ async function loadMedia(path){
+  if(path&&urls[path])return urls[path]
+  if(!pkg.lazy)message('Loading brigade resources…',true)
+  if(path&&pkg.mediaIndex&&Object.hasOwn(pkg.mediaIndex,path)){
+   await pack(pkg.mediaIndex[path])
+  }else await Promise.all(boot.packs.map((_,i)=>pack(i)))
+  if(path&&!urls[path])throw Error('Picture unavailable')
+  return path?urls[path]:undefined
+ }
+
  if(!pkg.lazy)await loadMedia()
- window.Wilcannia=Object.freeze({request,media,loadMedia,logout,user:boot.user,training:boot.training})
+ window.Wilcannia=Object.freeze({request,media,loadMedia,progressive:!!pkg.mediaIndex,logout,user:boot.user,training:boot.training})
  const supply=s=>s.replace(/\b(?:media|photo)\/[a-zA-Z0-9_.\/-]+\.(?:webp|jpg|mp4|mp3|svg|png)\b/g,f=>media(f))
  const style=document.createElement('style');style.textContent=supply(pkg.css);document.head.append(style)
  get('loginStyle').remove();get('login').remove();get('app').hidden=false
