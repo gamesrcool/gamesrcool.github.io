@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#08213e">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aQM3bx7HpE/ggaXxd5z2z+KKIHfBzCxuw5YuMlXh22k=' blob:; connect-src https://xddepbnchjacjtaakpya.supabase.co; style-src 'unsafe-inline'; img-src blob: data: https://tile.openstreetmap.org; media-src blob:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-F+1OE4/pP3/wXYrlhSOiSjApBU/p2U+zZzEvfs5s4hU=' blob:; connect-src https://xddepbnchjacjtaakpya.supabase.co; style-src 'unsafe-inline'; img-src blob: data: https://tile.openstreetmap.org; media-src blob:; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>RFS Active · Wilcannia</title>
 <style id="loginStyle">
 *{box-sizing:border-box}body{margin:0;color:#112c48;background:#f1f4f8;font:16px/1.5 Inter,system-ui,-apple-system,Arial,sans-serif}header{background:#081f3a;color:white;border-top:5px solid #cf1834}
@@ -36,6 +36,7 @@ button.secondary{margin-top:9px;background:#edf3fa;color:#143b62}
 .left .brigadeMark{display:flex;align-items:center;gap:13px;padding-bottom:35px;font-weight:750;color:white;font-size:.74rem;letter-spacing:.15em;line-height:1.45}.brigadeMark b{display:grid;place-items:center;width:46px;height:49px;background:#be1b34;clip-path:polygon(0 0,100% 0,100% 78%,50% 100%,0 78%);padding:0 0 3px;font-size:1.4rem;letter-spacing:0}
 @media(max-width:760px){.left .brigadeMark{display:none}.left h1 br{display:none}}
 .joining{grid-template-columns:32% 1fr;width:100%}.joining .left{justify-content:flex-start;gap:24px}.joining .left p{white-space:pre-line;line-height:2}.joining h1{font-size:clamp(2rem,3.3vw,2.95rem)}.joining .right{min-width:0;overflow-wrap:anywhere}.jId,.jGroup,#jNote{background:#f1f6fb;padding:14px 16px;border-radius:8px;margin-bottom:12px}.jId,#jNote{border-left:4px solid #265782}#jNote{white-space:pre-line;background:#fff5da;border-color:#d89d23}.joining small{display:block;color:#485f78;font-size:.83rem;font-weight:450;margin:4px 0}.joining a{font-weight:700}.joining summary{margin-bottom:16px}#joinForm label{display:block;font-size:.98rem;font-weight:680;margin:0 0 19px}#joinForm textarea{display:block;width:100%;padding:10px;border:1px solid #9caec0;color:#112c48;border-radius:6px;resize:vertical;font:400 16px/1.45 system-ui;margin-top:8px}.jCounter{text-align:right}#joinForm .jCheck{display:flex;font-size:.9rem;gap:10px;align-items:start;font-weight:500}#joinForm input{flex:none;width:18px;height:18px;accent-color:#124476}@media(max-width:760px){.joining{grid-template-columns:1fr}.joining .left{min-height:0}.joining h1{font-size:1.5rem}.joining .right{padding:20px}}
+.joining #joinForm [hidden]{display:none!important}.joining #joinForm fieldset{margin:18px 0;border:1px solid #b9c7d4;padding:14px;border-radius:6px}.joining legend{font-weight:bold}.joining select{width:100%;border:1px solid #9aafbf;padding:12px;color:#162d42;background:white;border-radius:5px;font:inherit}.joining .enPanel{border-left:4px solid #106f77;background:#f1f7fa;color:#18344c;padding:16px;margin:18px 0;font-size:15px;line-height:1.55}.joining .enPanel p{margin:7px 0;line-height:1.55;color:inherit}.joining #joinState{display:block;margin-top:8px;font-weight:700}.joining input[type=radio]{min-width:18px;width:18px;height:18px;accent-color:#005d71}.joining #verifyJoin{margin-top:11px}.joining #wordCount{display:block;text-align:right}
 </style>
 </head>
 <body>
@@ -137,7 +138,7 @@ async function confirmLink(v){
  clear();store.setItem(tokenKey,result.token)
  await open()
 }
-const validSection=x=>typeof x==='string'&&/^#(?:courses|requests(?:\/[a-f0-9-]{36})?|course\/[A-Z0-9]{1,10}|overview|incidents|firecom|fleet|members|pathway|settings|history|connection|applications|apply)$/.test(x)
+const validSection=x=>typeof x==='string'&&/^#(?:courses|requests(?:\/[a-f0-9-]{36})?|course\/[A-Z0-9]{1,10}|overview|incidents|firecom|firelog|fleet|members|pathway|settings|history|connection|applications|apply)$/.test(x)
 async function run(){
  const tab=param.get('info')
  if(['terms','privacy'].includes(tab)){
@@ -174,7 +175,7 @@ async function run(){
  if(!health.ready){message('Brigade sign-in is being connected. Existing training records are safe.');button('Check again',()=>location.reload());return}
  if(location.hash==='#apply'){
   text('title','Apply for membership')
-  text('instruction','Join the Rural NSW Discord server first. Verify both accounts, then complete a short application for Wilcannia HQ Brigade.')
+  text('instruction','Join Rural NSW on Discord and request group 8206508 on Roblox. At Wilcannia HQ, MI alone does not authorise turnout. Wait for your crew leader to assign you to a truck before boarding.')
   button('Verify Discord and apply →',start)
   button('Member sign-in',()=>location.assign('/'),true)
  }else{
@@ -224,7 +225,7 @@ async function logout(){
  location.replace('/')
 }
 function applicant({identity:u,entry:r}){
- const status=r?.status||'new',editing=['new','changes','withdrawn'].includes(status)
+ const status=r?.status||'new',editing=['new','changes','withdrawn'].includes(status)||status==='declined'&&r?.answers?.screen==='group'
  history.replaceState(null,'','/#apply')
  const card=get('steps')
  document.querySelector('.box').classList.add('joining')
@@ -237,10 +238,10 @@ function applicant({identity:u,entry:r}){
  card.innerHTML=`<div class="jId"><b id="jUser"></b><small id="jId"></small></div><div id="jNote" hidden></div><div id="jContent"></div>`
  text('jUser',u.handle+' · @'+u.username)
  text('jId','Roblox '+u.roblox+'  /  Discord '+u.discord)
- if(r?.note){get('jNote').hidden=false;text('jNote','Command feedback\n'+r.note)}
+ if(r?.note){get('jNote').hidden=false;text('jNote',(status==='declined'&&r?.answers?.screen&&r.answers.screen!=='pass'?'Application check':'Command feedback')+'\n'+r.note)}
  const content=get('jContent')
  const group='<a href="https://www.roblox.com/communities/8206508" target="_blank" rel="noopener noreferrer">Open the NSW Rural Fire Service group on Roblox ↗</a>'
- const fields=[['reason','Why would you like to join Wilcannia HQ?',40,900,'What interests you about the brigade? Previous experience is optional.'],['availability','When can you usually play?',8,240,'Include days, approximate times and time zone.'],['radio','You hear an urgent call while a friend asks you to take a truck. What do you do?',40,900,'Explain what you would say on the radio and whose direction you would follow.']]
+ const fields=r?.answers?.edition===27?[['reason','Reason for joining'],['experience','Previous experience'],['detail','Experience details'],['verification','Roblox group check']]:[['reason','Why would you like to join Wilcannia HQ?',40,900,'What interests you about the brigade? Previous experience is optional.'],['availability','When can you usually play?',8,240,'Include days, approximate times and time zone.'],['radio','You hear an urgent call while a friend asks you to take a truck. What do you do?',40,900,'Explain what you would say on the radio and whose direction you would follow.']]
  let busy=false
  const send=async(action,obj={})=>{
   if(busy)return
@@ -257,22 +258,48 @@ function applicant({identity:u,entry:r}){
   finally{busy=false}
  }
  if(editing){
-  content.innerHTML=`<form id="joinForm" autocomplete="off">${fields.map(([key,label,min,max,hint])=>`<label>${label}<small>${hint}</small><textarea name="${key}" required minlength="${min}" maxlength="${max}" rows="${key==='availability'?2:4}"></textarea><small class="jCounter" id="j-${key}"></small></label>`).join('')}<div class="jGroup">${group}<small>Choose Join Community. Leave the request pending while we review your application.</small></div>
-  <label class="jCheck"><input type="checkbox" name="joined" required>I’m in the group or have requested to join on this Roblox account.</label>
-  <label class="jCheck"><input type="checkbox" name="conduct" required>I’ll follow the server rules, respect other players, keep radio traffic clear and follow crew directions.</label>
+  content.innerHTML=`<section class="enPanel"><b>Wilcannia HQ · Membership brief</b>
+  <p>You’ll be part of a Roblox brigade, helping a crew respond to grassfires, village jobs and other calls in Wilcannia. You can join with no previous experience.</p>
+  <p>After induction, complete Bush Firefighter theory and attend your booked practical. MI alone doesn’t let you join a station drill or turn out.</p>
+  <p><strong>Wait for your crew leader to assign you to a truck before boarding.</strong> Leave the radio clear for urgent traffic and report a hazard as soon as you spot it.</p></section>
+  <div class="jGroup">${group}<small>Already in the community? We’ll check your membership. Otherwise request to join on the linked account before submitting. A missing request or an incorrect panel answer means automatic decline.</small><button type="button" id="verifyJoin">Check my Roblox request</button><span id="joinState" role="status"></span></div>
+  <form id="joinForm" autocomplete="off">
+  <label>Why do you want to join the NSW Rural Fire Service in Rural NSW?<textarea name="reason" rows="3" required maxlength="1200" aria-describedby="wordCount"></textarea><small id="wordCount" aria-live="polite"></small></label>
+  <label>Do you have emergency services, volunteering or community service experience in real life or in a game?
+  <select required name="experience"><option value="">Choose one</option><option value="no">No previous experience</option><option value="yes">Yes</option></select></label>
+  <label id="moreExp" hidden>Briefly describe what you did.<small>Leave out real names, organisations and personal details.</small><textarea name="detail" rows="3" maxlength="800"></textarea></label>
+  <fieldset><legend>Which statement appeared in the membership brief above?</legend>
+  ${[['self','MI lets you join any station drill.'],['page','A page automatically reserves you a seat.'],['crew','Wait for your crew leader to assign you to a truck before boarding.'],['own','You can take a truck on your own after theory.']].map(([v,t])=>`<label class="jCheck"><input type="radio" required name="panel" value="${v}">${t}</label>`).join('')}</fieldset>
+  <div class="enPanel"><b>Optional support</b><p>Would a health condition, learning need or anything else affect how you take part? You can ask for a private chat about adjustments like written instructions or extra time. Leave out diagnoses and medical details. This choice has no effect on the automatic checks.</p>
+  <label class="jCheck"><input type="checkbox" name="checkIn">I’d like a private check-in with the brigade owner.</label></div>
+  <div class="enPanel"><b>Brigade code of conduct</b><p>Treat others with respect. Follow server rules and crew directions. Keep private details private. Use radio and equipment only for assigned tasks. Report unsafe behaviour to command.</p></div>
+  <label class="jCheck"><input type="checkbox" name="conduct" required>I’ve read and agree to the brigade code of conduct.</label>
   <button type="submit">${status==='changes'?'Resubmit application':'Submit application'}</button></form>`
-  const form=get('joinForm')
-  for(const [k,,min,max] of fields){
-   const field=form.elements.namedItem(k)
-   field.value=r?.answers?.[k]||''
-   field.oninput=()=>{const n=field.value.trim().length;text('j-'+k,n<min?(min-n)+' characters to go':n+' / '+max)}
-   field.oninput()
+  const form=get('joinForm'),f=form.elements,a=r?.answers||{}
+  f.reason.value=a.reason||'';f.experience.value=a.experience||'';f.detail.value=a.detail||''
+  f.reason.oninput=()=>{
+   const words=f.reason.value.trim().split(/\s+/u).filter(Boolean).length
+   text('wordCount',words+' / 50 words'+(words>50?' · Remove '+(words-50)+' before submitting':''))
+   f.reason.setCustomValidity(words>50?'Use 50 words or fewer.':words?'':'Enter your reason.')
+  }
+  f.experience.onchange=()=>{const yes=f.experience.value==='yes';get('moreExp').hidden=!yes;f.detail.disabled=!yes;f.detail.required=yes}
+  f.reason.oninput();f.experience.onchange()
+  get('verifyJoin').onclick=async e=>{
+   const item=e.currentTarget
+   item.disabled=true;text('joinState','Checking the linked Roblox account…')
+   try{
+    const res=await check(await request('/api/admissions',{method:'POST',body:JSON.stringify({action:'verifyJoin'})}))
+    const d=await res.json()
+    text('joinState',d.found==='member'?'✓ Already in the group.':d.found==='requested'?'✓ Request confirmed.':'No request found. Use the link above and check again before you submit.')
+   }catch(e){text('joinState',e.message)}
+   finally{item.disabled=false}
   }
   form.onsubmit=e=>{
    e.preventDefault()
    const d=new FormData(form)
-   send('submit',{reason:d.get('reason'),radio:d.get('radio'),availability:d.get('availability'),joined:d.has('joined'),conduct:d.has('conduct')})
+   send('submit',{edition:27,reason:d.get('reason'),experience:d.get('experience'),detail:d.get('detail'),panel:d.get('panel'),checkIn:d.has('checkIn'),conduct:d.has('conduct')})
   }
+
  }else{
   content.innerHTML=`<small>Submitted ${new Date(r.submitted).toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'})}</small>${status==='approved'?`<div class="jGroup"><b>Roblox · ${['member','higher'].includes(r.roblox_state)?'Confirmed':'Pending'}</b><br><b>Discord · ${r.discord_state==='verified'?'Confirmed':'Pending'}</b></div>`:''}${['approved','pending'].includes(status)?group:''}<details><summary>View my responses</summary></details>`
   const d=content.querySelector('details')
