@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#08213e">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-c41NJkKVSKWydSGc+z+6qRaL4yAzOQhr8IFJw+nuWX4=' blob:; connect-src https://xddepbnchjacjtaakpya.supabase.co; style-src 'unsafe-inline'; img-src blob: data: https://tile.openstreetmap.org; media-src blob:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Vp6jNc7Z7OwQ0UZDKhKGwJFIgk5hmzroWRpUNFF1Gzg=' blob:; connect-src https://xddepbnchjacjtaakpya.supabase.co; style-src 'unsafe-inline'; img-src blob: data: https://tile.openstreetmap.org; media-src blob:; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>RFS Active · Wilcannia</title>
 <style id="loginStyle">
 *{box-sizing:border-box}body{margin:0;color:#112c48;background:#f1f4f8;font:16px/1.5 Inter,system-ui,-apple-system,Arial,sans-serif}header{background:#081f3a;color:white;border-top:5px solid #cf1834}
@@ -38,7 +38,7 @@ button.secondary{margin-top:9px;background:#edf3fa;color:#143b62}
 .joining{grid-template-columns:32% 1fr;width:100%}.joining .left{justify-content:flex-start;gap:24px}.joining .left p{white-space:pre-line;line-height:2}.joining h1{font-size:clamp(2rem,3.3vw,2.95rem)}.joining .right{min-width:0;overflow-wrap:anywhere}.jId,.jGroup,#jNote{background:#f1f6fb;padding:14px 16px;border-radius:8px;margin-bottom:12px}.jId,#jNote{border-left:4px solid #265782}#jNote{white-space:pre-line;background:#fff5da;border-color:#d89d23}.joining small{display:block;color:#485f78;font-size:.83rem;font-weight:450;margin:4px 0}.joining a{font-weight:700}.joining summary{margin-bottom:16px}#joinForm label{display:block;font-size:.98rem;font-weight:680;margin:0 0 19px}#joinForm textarea{display:block;width:100%;padding:10px;border:1px solid #9caec0;color:#112c48;border-radius:6px;resize:vertical;font:400 16px/1.45 system-ui;margin-top:8px}.jCounter{text-align:right}#joinForm .jCheck{display:flex;font-size:.9rem;gap:10px;align-items:start;font-weight:500}#joinForm input{flex:none;width:18px;height:18px;accent-color:#124476}@media(max-width:760px){.joining{grid-template-columns:1fr}.joining .left{min-height:0}.joining h1{font-size:1.5rem}.joining .right{padding:20px}}
 .joining #joinForm [hidden]{display:none!important}.joining #joinForm fieldset{margin:18px 0;border:1px solid #b9c7d4;padding:14px;border-radius:6px}.joining legend{font-weight:bold}.joining select{width:100%;border:1px solid #9aafbf;padding:12px;color:#162d42;background:white;border-radius:5px;font:inherit}.joining .enPanel{border-left:4px solid #106f77;background:#f1f7fa;color:#18344c;padding:16px;margin:18px 0;font-size:15px;line-height:1.55}.joining .enPanel p{margin:7px 0;line-height:1.55;color:inherit}.joining #joinState{display:block;margin-top:8px;font-weight:700}.joining input[type=radio]{min-width:18px;width:18px;height:18px;accent-color:#005d71}.joining #verifyJoin{margin-top:11px}.joining #wordCount{display:block;text-align:right}
 .joining .rvNotice{padding:14px 16px;background:#ecf5fc;color:#183b5d;border-left:4px solid #1f6094;border-radius:5px;font-size:1rem;line-height:1.56}.joining #joinForm .reviewHelp select{display:block;min-width:0;width:100%;max-width:100%;font-size:16px;min-height:46px;white-space:normal}.joining #joinForm .reviewHelp{min-width:0;max-width:100%}
-</style>
+.rememberMe{display:block;margin:14px 0;font-size:15px;font-weight:650;cursor:pointer}.rememberMe input{width:18px;height:18px;accent-color:#b51d33;vertical-align:middle}.rememberMe small{display:block;margin:4px 0 0 28px;font-weight:400}</style>
 </head>
 <body>
 <div id="login">
@@ -59,7 +59,7 @@ button.secondary{margin-top:9px;background:#edf3fa;color:#143b62}
 <noscript>Turn on JavaScript to sign in.</noscript>
 <details id="privacy"><summary>Privacy and account data</summary>
 <p>We verify your Discord membership, roles and Roblox profile through their official sign-in pages. We store the two account IDs, usernames and role information to link your attendance and training. Approved instructors can see submissions in their courses. We never ask for your passwords.</p>
-<p>GitHub Pages delivers this sign-in screen. Our Supabase project in Sydney handles account linking, training and operations. Discord and Roblox handle their own sign-in screens. We discard provider access tokens after identity verification. Portal sessions expire after eight hours.</p>
+<p>GitHub Pages delivers this sign-in screen. Our Supabase project in Sydney handles account linking, training and operations. Discord and Roblox handle their own sign-in screens. We discard provider access tokens after identity verification. Portal sessions last up to eight hours. If you select Remember this browser, it stores a non-exportable device key for signing back in for up to 30 days. We recheck your Discord roles when renewing access. Sign out to remove the key.</p>
 <p>Street maps request tiles from OpenStreetMap. Directions open Google Maps with the station and game grid coordinates. These locations are approximate and for Roblox only.</p>
 <p>The portal owner reviews membership applications. Acceptance checks the linked Roblox group and adds starter roles in Discord. We keep your application, responses, instructor notes, bookings and awards as a brigade record. Instructors see the courses assigned to them. The portal owner manages access. Command and FireCom can see crew assignments and in-game situation reports. Drafts and downloaded course materials can remain on your device. Clear site data after using a shared device.</p>
 <p>Membership and training applications, written revisions and assessments ask what help you used. When you start answering, this page counts pastes (including pastes of at least 80 characters), times hidden and seconds away. Summaries accompany your submission. We check your submitted words for explicit assistant text or share links. The owner reviews applications and authorised instructors review their assigned courses. The portal does not read your clipboard, track other sites or send responses to an outside AI detector. Activity alone cannot cause a rejection. Ask command about any unexpected record.</p>
@@ -83,15 +83,75 @@ const store=sessionStorage
 const param=new URLSearchParams(location.search)
 const tokenKey='wil.session',proofKey='wil.proof',discordKey='wil.next',pairKey='wil.pair'
 const text=(id,v)=>get(id).textContent=v
-const clear=()=>[tokenKey,proofKey,discordKey,pairKey].forEach(k=>store.removeItem(k))
+const clear=()=>['wil.device',tokenKey,proofKey,discordKey,pairKey].forEach(k=>store.removeItem(k))
+// A private, non-exportable WebCrypto key stays in IndexedDB. The short portal token stays in this tab.
+const deviceTag='wil.browser.id',deviceDB='wilcannia.remember.v1'
+const deviceID=()=>{try{return localStorage.getItem(deviceTag)}catch{return null}}
+const saveID=v=>{try{if(v)localStorage.setItem(deviceTag,v);else localStorage.removeItem(deviceTag);return true}catch{return false}}
+const deviceKey=(action,value)=>new Promise((resolve,reject)=>{
+ const o=indexedDB.open(deviceDB,1)
+ o.onerror=o.onblocked=()=>reject(Error('Browser storage unavailable'))
+ o.onupgradeneeded=()=>o.result.createObjectStore('keys')
+ o.onsuccess=()=>{
+  const db=o.result
+  try{
+   const tx=db.transaction('keys',action==='get'?'readonly':'readwrite'),s=tx.objectStore('keys')
+   const rq=action==='put'?s.put(value,'current'):action==='clear'?s.clear():s.get('current')
+   tx.oncomplete=()=>{db.close();resolve(rq.result)}
+   tx.onabort=tx.onerror=()=>{db.close();reject(Error('Browser storage unavailable'))}
+  }catch(e){db.close();reject(e)}
+ }
+})
+const unremember=async()=>{saveID(null);try{await deviceKey('clear')}catch{}}
+let resuming
+async function resume(){
+ if(resuming)return resuming
+ const id=deviceID()
+ if(!id||store.getItem('wil.device')&&store.getItem('wil.device')!==id)return false
+ resuming=(async()=>{
+  const key=await deviceKey('get')
+  if(key?.id!==id){saveID(null);return false}
+  const step=async data=>{
+   const r=await http('/auth',{method:'POST',body:JSON.stringify({...data,browser:id})})
+   if(r.status===401){if(deviceID()===id)await unremember();return null}
+   return await (await check(r)).json()
+  }
+  const hello=await step({action:'nonce'})
+  if(!hello)return false
+  const msg=new TextEncoder().encode('Wilcannia v1 '+id+' '+hello.challenge)
+  const proof=encode(new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key.privateKey,msg)))
+  const a=await step({action:'resume',challenge:hello.challenge,proof})
+  if(!a?.token||id!==deviceID())return false
+  store.setItem(tokenKey,a.token);store.setItem('wil.device',id)
+  return true
+ })()
+ try{return await resuming}finally{resuming=null}
+}
+function rememberOption(){
+ if(!window.indexedDB||!window.crypto?.subtle)return
+ const box=document.createElement('label'),tick=document.createElement('input')
+ tick.type='checkbox';tick.id='rememberMe';box.className='rememberMe'
+ box.append(tick,' Remember this browser for 30 days')
+ const help=document.createElement('small')
+ help.textContent='Personal devices only. Sign out to forget this browser.'
+ box.append(help);get('steps').append(box)
+}
+function fresh(){clear();store.setItem('wil.manual','1');location.replace('/')}
+window.addEventListener?.('storage',e=>{
+ if((e.key===deviceTag||e.key===null)&&store.getItem('wil.device')&&store.getItem('wil.device')!==deviceID()){clear();location.replace('/')}
+})
+
+
 const urls={},media=name=>urls[name]||name
-const http=async (path,opts={},useAuth=false)=>{
+const http=async (path,opts={},useAuth=false,retried=false)=>{
  if(!/^\/[a-z]/.test(path))throw Error('Invalid portal request.')
  const headers=new Headers(opts.headers||{})
  if(typeof opts.body==='string')headers.set('Content-Type','application/json')
  if(useAuth)headers.set('Authorization','Bearer '+store.getItem(tokenKey))
  const r=await fetch(base+path,{...opts,mode:'cors',headers,referrerPolicy:'no-referrer',credentials:'omit',redirect:'error',cache:'no-store',signal:opts.signal||AbortSignal.timeout(30000)})
- if(useAuth&&r.status===401){clear();if(!get('login'))location.replace('/')}
+ if(useAuth&&r.status===401){
+  if(!retried&&store.getItem('wil.device')&&path!=='/signout'&&await resume())return http(path,opts,true,true)
+  clear();if(!get('login'))location.replace('/')}
  return r
 }
 const check=async r=>{if(!r.ok)throw Error((await r.json().catch(()=>({}))).error||'Sign-in is unavailable right now. Try again shortly.');return r}
@@ -106,10 +166,10 @@ const safe=async fn=>{
   get('actions').replaceChildren()
   if(store.getItem(tokenKey))button('Retry loading',open)
   if(store.getItem(tokenKey))button('Sign out',logout,true)
-  else button('Restart sign-in',restart,true)
+  else {button('Use Discord and Roblox',fresh,true);if(deviceID())button('Retry saved sign-in',()=>location.reload())}
  }
 }
-function restart(){clear();location.replace('/')}
+function restart(){fresh()}
 function button(t,fn,alt){
  const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>safe(fn);if(alt)b.className='secondary';get('actions').append(b)
 }
@@ -136,8 +196,26 @@ async function start(){
  redirect(redirectInfo.url,'discord')
 }
 async function confirmLink(v){
- const result=await api({action:'confirm',kind:'pair',state:v.state,verifier:store.getItem(proofKey)})
- clear();store.setItem(tokenKey,result.token)
+ let keys,publicKey
+ if(get('rememberMe')?.checked){
+  try{
+   keys=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},false,['sign','verify'])
+   publicKey=encode(new Uint8Array(await crypto.subtle.exportKey('spki',keys.publicKey)))
+  }catch{throw Error('Your browser cannot save this sign-in. Restart without Remember this browser.')}
+ }
+ const result=await api({action:'confirm',kind:'pair',state:v.state,verifier:store.getItem(proofKey),publicKey})
+ if(deviceID())await unremember()
+ store.removeItem('wil.manual')
+ if(result.browser&&keys){
+  try{
+   await deviceKey('put',{privateKey:keys.privateKey,id:result.browser})
+   if(!saveID(result.browser))throw Error('Storage unavailable')
+  }catch{
+   await unremember();result.browser=null
+   window.alert('Browser storage is unavailable. You are signed in for this session only.')
+  }
+ }
+ clear();store.setItem(tokenKey,result.token);if(result.browser)store.setItem('wil.device',result.browser)
  await open()
 }
 const validSection=x=>typeof x==='string'&&/^#(?:courses|requests(?:\/[a-f0-9-]{36})?|course\/[A-Z0-9]{1,10}(?:\/preview)?|overview|incidents|firecom|firelog|fleet|members|pathway|settings|history|connection|applications|apply)$/.test(x)
@@ -162,12 +240,16 @@ async function run(){
   const v=await api({action:'exchange',kind,code:param.get('code'),state:param.get('state'),verifier:store.getItem(proofKey)})
   store.setItem(v.kind==='pair'?pairKey:discordKey,JSON.stringify(v))
  }
+ if(!store.getItem(tokenKey)&&!param.has('provider')&&!store.getItem(proofKey)&&!store.getItem('wil.manual')&&deviceID()){
+  message('Checking your saved sign-in and Discord roles…',true)
+  await resume()
+ }
  if(store.getItem(tokenKey))return open()
  message('')
  const pair=JSON.parse(store.getItem(pairKey)),next=JSON.parse(store.getItem(discordKey))
  if(pair){
   text('title','Check both accounts');text('instruction','Only confirm if these are your two accounts. Changing a linked account requires command review.')
-  steps(2,pair.identity);button('Confirm and enter portal',()=>confirmLink(pair));button('Use different accounts',restart,true);return
+  steps(2,pair.identity);rememberOption();button('Confirm and enter portal',()=>confirmLink(pair));button('Use different accounts',restart,true);return
  }
  if(next){
   steps(1,{},next.username);text('title','Confirm your Roblox account');text('instruction','Use the account you play Wilcannia on. Your Roblox profile ID will stay linked to this Discord account.')
@@ -221,6 +303,8 @@ async function request(path,opts){
  return http(path,opts,true)
 }
 async function logout(){
+ const id=store.getItem('wil.device')
+ if(id&&id===deviceID())await unremember()
  try{await http('/signout',{method:'POST'},true)}catch{}
  clear()
  try{await caches.delete(cacheName)}catch{}
@@ -280,7 +364,7 @@ function workActivity(){
  }
  const choices=[['','Choose an answer'],['own','I wrote it myself'],['tools','I used spelling, translation or access tools'],['ai','I used AI to draft or rewrite part of it'],['other','I had other help or want to explain privately']]
  const declare=()=>`<label class="reviewHelp">How did you prepare your answer?<select name="workHelp" required>${choices.map(([k,v])=>`<option value="${k}" ${state?.help===k?'selected':''}>${v}</option>`).join('')}</select></label>`
- const notice=`<p class="rvNotice"><strong>Use your own words.</strong> After you start, we count pastes, times this page is hidden and seconds away. We check submitted text for copied assistant wording. Reviewers can ask about it. Switching apps or using writing tools never fails you automatically. We can’t see other tabs or read your clipboard.</p>`
+ const notice=`<p class="rvNotice"><strong>Use your own words.</strong> We count pastes and time away, and check submitted text for copied assistant wording. An instructor may ask about it. These checks never fail you automatically. Other tabs and your clipboard stay private.</p>`
  return {activate,report,clear,declare,notice}
 }
 
@@ -320,17 +404,17 @@ function workActivity(){
  if(!editing)integrity.clear()
  if(editing){
   integrity.activate('join.'+u.discord+'.'+u.roblox+'.'+(r?.rev||0))
-  content.innerHTML=`<section class="enPanel"><b>Wilcannia HQ · Membership brief</b>
+  content.innerHTML=`<section class="enPanel"><b>1 · Read the Wilcannia membership brief</b>
   <p>You’ll be part of a Roblox brigade, helping a crew respond to grassfires, village jobs and other calls in Wilcannia. You can join with no previous experience.</p>
   <p>After induction, complete Bush Firefighter theory and attend your booked practical. MI alone doesn’t let you join a station drill or turn out.</p>
   <p><strong>Wait for your crew leader to assign you to a truck before boarding.</strong> Leave the radio clear for urgent traffic and report a hazard as soon as you spot it.</p></section>
   <div class="jGroup">${group}<small>Already in the community? We’ll check your membership. Otherwise request to join on the linked account before submitting. A missing request or an incorrect panel answer means automatic decline.</small><button type="button" id="verifyJoin">Check my Roblox request</button><span id="joinState" role="status"></span></div>
-  <form id="joinForm" autocomplete="off">${integrity.notice}
-  <label>Why do you want to join the NSW Rural Fire Service in Rural NSW?<textarea name="reason" rows="3" required maxlength="1200" aria-describedby="wordCount"></textarea><small id="wordCount" aria-live="polite"></small></label>
+  <form id="joinForm" autocomplete="off"><h3>2 · Tell us about yourself</h3>${integrity.notice}
+  <label>Why do you want to join the NSW RFS in Rural NSW? (Up to 50 words)<textarea name="reason" rows="3" required maxlength="1200" aria-describedby="wordCount"></textarea><small id="wordCount" aria-live="polite"></small></label>
   <label>Do you have emergency services, volunteering or community service experience in real life or in a game?
   <select required name="experience"><option value="">Choose one</option><option value="no">No previous experience</option><option value="yes">Yes</option></select></label>
   <label id="moreExp" hidden>Briefly describe what you did.<small>Leave out real names, organisations and personal details.</small><textarea name="detail" rows="3" maxlength="800"></textarea></label>
-  <fieldset><legend>Which statement appeared in the membership brief above?</legend>
+  <h3>3 · Check the brief and agree to the rules</h3><fieldset><legend>Which statement appeared in the membership brief above?</legend>
   ${[['self','MI lets you join any station drill.'],['page','A page automatically reserves you a seat.'],['crew','Wait for your crew leader to assign you to a truck before boarding.'],['own','You can take a truck on your own after theory.']].map(([v,t])=>`<label class="jCheck"><input type="radio" required name="panel" value="${v}">${t}</label>`).join('')}</fieldset>
   <div class="enPanel"><b>Optional support</b><p>Would a health condition, learning need or anything else affect how you take part? You can ask for a private chat about adjustments like written instructions or extra time. Leave out diagnoses and medical details. This choice has no effect on the automatic checks.</p>
   <label class="jCheck"><input type="checkbox" name="checkIn">I’d like a private check-in with the brigade owner.</label></div>
